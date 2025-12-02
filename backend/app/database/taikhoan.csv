@@ -1,0 +1,12 @@
+﻿IdTaiKhoan,IdKhuVuc,VaiTro,TenNguoiDung,SoDienThoai,Email,MatKhau,NgaySinh,GioiTinh,TrangThai
+1,1,Quan Tri,Nguyễn Văn An,901112233,giamsat2@smartcity.vn,Do200102!,1/20/1988,Nam,Hoat Dong
+2,2,Nhan Vien,Trần Thị Bình,912223344,nhanvien1@smartcity.vn,Do200102!,7/10/1992,Nu,Hoat Dong
+3,1,Giam Sat,Lê Cảnh Duy,933445566,giamsat1@smartcity.vn,Do200102!,3/5/1985,Nam,Hoat Dong
+4,3,Nguoi Dung,Phạm Thị Giang,944556677,nguoidung1@smartcity.vn,Do200102!,11/25/1990,Nu,Hoat Dong
+5,4,Nguoi Dan,Đỗ Văn Hùng,966778899,nguoidan1@smartcity.vn,Do200102!,9/12/1979,Nam,Hoat Dong
+6,6,Quan Tri,Nguyễn Công Trình Độ,975462068,quantri1@smartcity.vn,Do200102!,1/20/2002,Nam,Hoat Dong
+7,7,Giam Sat,Nguyễn Công Trình Độ,889975689,do.nct@gmail.com,Do200102!,1/20/2002,Nam,Hoat Dong
+17,4,Nhan Vien,Trình Độ,975462069,nguyencongdo20@gmail.com,Do200102!,1/20/2002,Nam,Tam Ngung
+18,3,Nhan Vien,Trình Độ,975462070,nguyencongdo201@gmail.com,Do200102!,1/20/2002,Nam,Hoat Dong
+20,2,Nhan Vien,Trình Độ,889975688,nguyencongdo@gmail.com,Do200102!,1/20/2002,Nu,Hoat Dong
+21,2,Nhan Vien,Độ hihi,889973689,nguyen@gmail.com,Do200102!,1/20/2002,Nam,Hoat Dong

@@ -1,0 +1,42 @@
+﻿IdCamera,IpCamera,IdKhuVuc,ViTriLapDat,Latitude,Longitude,TrangThaiCamera,NgayLapDat,BaoTri
+1,127.0.0.1:8000/videos/video/Vo chi Cong - Xuan La - Vietnam Traffic Survey Footage.mp4,1,Ngã tư Hàng Bài - Tràng Tiền,21.0259,105.853,Hoat Dong,1/17/2024,NULL
+2,127.0.0.1:8000/videos/video/Ha Noi - Xa Dan -Vietnam Traffic Survey Footage.mp4,1,Khu vực Hồ Gươm,21.0279097,105.8511686,Hoat Dong,2/20/2024,NULL
+3,127.0.0.1:8000/videos/video/Ha Noi - Bach Mai Street - Vietnam Traffic Survey Footage copy.mp4,1,Đường Đinh Tiên Hoàng,21.0298,105.8529,Hoat Dong,3/2/2024,NULL
+4,127.0.0.1:8000/videos/video/Ha Noi - Ton That Tung - Vietnam Traffic Survey Footage copy.mp4,1,Phố Tràng Tiền,21.0255,105.8538,Hoat Dong,11/1/2023,3/15/2024
+5,127.0.0.1:8001/video_feed,3,Quảng trường Ba Đình,21.0371,105.834,Hoat Dong,3/11/2024,3/12/2024
+6,127.0.0.1:8000/videos/video/Ha Noi - Truong Chinh Street - Vietnam Traffic Survey Footage copy.mp4,2,Đường Điện Biên Phủ,21.0305,105.8398,Hoat Dong,4/5/2024,NULL
+7,localhost:8001/video_feed,2,Đường Hùng Vương,21.038,105.8355,Hoat Dong,4/20/2024,NULL
+8,127.0.0.1:8000/videos/video/A view of Hanoi traffic in Lang Street - Vietnam Traffic Survey Footage.mp4,2,Khu vực Lăng Chủ tịch Hồ Chí Minh,21.0366,105.8339,Hoat Dong,5/1/2024,NULL
+9,127.0.0.1:8000/videos/video/Ha Noi - Bach Mai Street - Vietnam Traffic Survey Footage.mp4,3,Ngã tư Thái Hà - Chùa Bộc,21.0125,105.8198,Bao Tri,5/12/2024,NULL
+10,127.0.0.1:8000/videos/video/Ha Noi - Cau Giay Road 1 - Viet Nam Traffic Survey Footage.mp4,3,Khu vực Vincom Center Nguyễn Chí Thanh,21.0215,105.8034,Hoat Dong,6/22/2024,NULL
+11,127.0.0.1:8000/videos/video/Ha Noi - Cau Giay Street 2 - Viet Nam Traffic Survey Footage.mp4,3,Phố Tây Sơn,21.008,105.823,Hoat Dong,7/5/2024,NULL
+12,127.0.0.1:8000/videos/video/Ha Noi - Chua Boc.mp4,3,Đường Láng,21.019,105.798,Hu Hong,1/10/2024,7/15/2024
+13,127.0.0.1:8000/videos/video/Ha Noi - Dai Co Viet Street - Vietnam Traffic Survey Footage.mp4,4,Ngã tư Đại Cồ Việt - Trần Khát Chân,21.006,105.849,Hoat Dong,7/1/2024,NULL
+14,127.0.0.1:8000/videos/video/Ha Noi - Dien Bien Phu Street - Vietnam Traffic Survey Footage.mp4,4,Khu vực Times City,20.9995,105.875,Hoat Dong,8/18/2024,NULL
+15,127.0.0.1:8000/videos/video/Ha Noi - Giai Phong Street - Vietnam Traffic Survey Footage.mp4,4,Đường Minh Khai,21.005,105.865,Khong Hoat Dong,9/1/2024,NULL
+16,127.0.0.1:8000/videos/video/Ha Noi - Giai Phong Street 2 - Vietnam Traffic Survey Footage.mp4,4,Đường Trần Khát Chân,21.011,105.859,Hoat Dong,9/10/2024,NULL
+17,127.0.0.1:8000/videos/video/Ha Noi - Hoang Quoc Viet Road - Viet Nam Traffic Survey Footage.mp4,5,Đường Thanh Niên,21.0415,105.835,Hoat Dong,9/25/2024,NULL
+18,127.0.0.1:8000/videos/video/Ha Noi - Kham Thien Street - Vietnam Traffic Survey Footage.mp4,5,Khu vực Công viên Nước Hồ Tây,21.066,105.82,Hoat Dong,10/30/2024,NULL
+19,127.0.0.1:8000/videos/video/Ha Noi - Lang Street - Vietnam Traffic Survey Footage.mp4,5,Đường Xuân Diệu,21.06,105.828,Hoat Dong,11/5/2024,NULL
+20,127.0.0.1:8000/videos/video/Ha Noi - Lang Street 2 - Vietnam Traffic Survey Footage.mp4,5,Đường Âu Cơ,21.07,105.835,Hoat Dong,11/15/2024,NULL
+21,127.0.0.1:8000/videos/video/Ha Noi - Le Duan Street - Vietnam Traffic Survey Footage.mp4,6,Ngã tư Xuân Thủy - Nguyễn Phong Sắc,21.037,105.789,Hoat Dong,11/15/2024,NULL
+22,127.0.0.1:8000/videos/video/Ha Noi - Le Trong Tan Road - Viet Nam Traffic Survey Footage.mp4,6,Khu vực Đại học Quốc Gia Hà Nội,21.036,105.781,Hoat Dong,12/1/2024,NULL
+23,127.0.0.1:8000/videos/video/Ha Noi - Le Van Luong Street - Vietnam Traffic Survey Footage.mp4,6,Đường Trần Duy Hưng,21.019,105.792,Hoat Dong,12/10/2024,NULL
+24,127.0.0.1:8000/videos/video/Ha Noi - Le Van Luong Street 2 - Vietnam Traffic Survey Footage.mp4,6,Khu đô thị Trung Hòa Nhân Chính,21.007,105.801,Hu Hong,2/20/2024,12/25/2024
+25,127.0.0.1:8000/videos/video/Ha Noi - Mai Dich Street - Vietnam Traffic Survey Footage.mp4,7,Ngã tư Khuất Duy Tiến - Nguyễn Trãi,20.994,105.795,Khong Hoat Dong,1/10/2025,NULL
+26,127.0.0.1:8000/videos/video/Ha Noi - Minh Khai Street - Vietnam Traffic Survey Footage.mp4,7,Khu vực Royal City,20.999,105.811,Hoat Dong,2/28/2025,NULL
+27,127.0.0.1:8000/videos/video/Ha Noi - Nguyen Huu Tho Road - Viet Nam Traffic Survey Footage.mp4,7,Đường Nguyễn Văn Trỗi,20.996,105.805,Hoat Dong,3/5/2025,NULL
+28,127.0.0.1:8000/videos/video/Ha Noi - Nguyen Khuyen Street - Vietnam Traffic Survey Footage.mp4,7,Đường Nguyễn Trãi (khu vực khác),20.99,105.798,Hoat Dong,3/15/2025,NULL
+29,127.0.0.1:8000/videos/video/Ha Noi - Nguyen Luong Bang - Vietnam Traffic Survey Footage.mp4,8,Cầu Chương Dương,21.035,105.875,Hoat Dong,4/12/2025,NULL
+30,127.0.0.1:8000/videos/video/Ha Noi - Nguyen Thai Hoc Street - Vietnam Traffic Survey Footage.mp4,8,Khu vực Aeon Mall Long Biên,21.009,105.889,Hoat Dong,4/15/2025,NULL
+31,127.0.0.1:8000/videos/video/Ha Noi - Nguyen Trai Street - Vietnam Traffic Survey Footage.mp4,8,Đường Ngô Gia Tự,21.05,105.87,Hoat Dong,4/20/2025,NULL
+32,127.0.0.1:8000/videos/video/Ha Noi - Nguyen Trai Street 2 - Vietnam Traffic Survey Footage.mp4,8,Cầu Vĩnh Tuy,21.006,105.879,Hoat Dong,4/25/2025,NULL
+33,127.0.0.1:8000/videos/video/Ha Noi - Pham Ngoc Thach - Vietnam Traffic Survey Footage.mp4,9,Ngã tư Giải Phóng - Vành đai 3,20.985,105.839,Hoat Dong,5/1/2025,NULL
+34,127.0.0.1:8000/videos/video/Ha Noi - Phung Hung Street - Viet Nam Traffic Survey Footage.mp4,9,Khu vực Bến xe Giáp Bát,20.983,105.845,Hoat Dong,5/5/2025,NULL
+35,127.0.0.1:8000/videos/video/Ha Noi - Phuong Mai Street - Vietnam Traffic Survey Footage.mp4,9,Đường Kim Đồng,20.989,105.85,Hoat Dong,5/10/2025,NULL
+36,127.0.0.1:8000/videos/video/Ha Noi - Tam Trinh Street - Vietnam Traffic Survey Footage.mp4,9,Đường Tam Trinh,20.98,105.86,Hoat Dong,5/15/2025,NULL
+37,127.0.0.1:8000/videos/video/Ha Noi - Tay Son - Vietnam Traffic Survey Footage.mp4,10,Đường Lê Đức Thọ,21.029,105.776,Hoat Dong,5/20/2025,NULL
+38,127.0.0.1:8000/videos/video/Ha Noi - Thai Ha Street - Vietnam Traffic Survey Footage.mp4,10,Khu vực Sân vận động Mỹ Đình,21.02,105.779,Hoat Dong,5/25/2025,NULL
+39,127.0.0.1:8000/videos/video/Ha Noi - Ton That Tung - Vietnam Traffic Survey Footage.mp4,10,Đường Hàm Nghi,21.025,105.77,Hoat Dong,5/30/2025,NULL
+40,127.0.0.1:8000/videos/video/Ha Noi - Truong Chinh - Vietnam Traffic Survey Footage.mp4,10,Đường Mễ Trì,21.015,105.775,Hoat Dong,6/1/2025,NULL
+41,127.0.0.1:8000/videos/video/Ha Noi - Truong Chinh Street - Vietnam Traffic Survey Footage.mp4,1,Hoàn Kiếm,21.0297873,105.8539445,Hoat Dong,1/20/2025,NULL

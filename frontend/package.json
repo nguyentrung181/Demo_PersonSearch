@@ -1,0 +1,50 @@
+{
+  "name": "traffic-surveillance-app",
+  "version": "1.0.0",
+  "description": "A web application to monitor multiple traffic surveillance cameras.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.0",
+    "@mui/icons-material": "^7.0.2",
+    "@mui/material": "^7.1.0",
+    "antd": "^5.26.0",
+    "axios": "^1.10.0",
+    "flv": "^0.0.1",
+    "flv.js": "^1.6.2",
+    "formik": "^2.4.6",
+    "framer-motion": "^12.12.1",
+    "hls": "^0.0.1",
+    "hls.js": "^1.6.2",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.511.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.5.0",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^7.5.0",
+    "react-scripts": "5.0.0",
+    "recharts": "^2.15.2",
+    "yup": "^1.6.1"
+  },
+  "author": "",
+  "license": "ISC",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}
