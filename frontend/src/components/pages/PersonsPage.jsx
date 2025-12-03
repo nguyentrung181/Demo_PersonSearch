@@ -9,6 +9,7 @@ const apiPort = process.env.REACT_APP_API_PORT;
 console.log("API HOST:", process.env.REACT_APP_API_HOST);
 console.log("API PORT:", process.env.REACT_APP_API_PORT);
 
+
 const PersonsPage = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [persons, setPersons] = useState([]);
@@ -23,7 +24,7 @@ const PersonsPage = () => {
         setLoading(true);
         try {
             const response = await axios.get(
-                `/detect_persons/get/feature/${encodeURIComponent(searchText)}?limit=${limit}`
+                `/detect_persons/get/feature/${encodeURIComponent(searchTerm)}?limit=${limit}`
             );
             setPersons(Array.isArray(response.data) ? response.data : []);
             if (!response.data || response.data.length === 0) {
