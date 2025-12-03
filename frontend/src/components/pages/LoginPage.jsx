@@ -45,8 +45,9 @@ export default function LoginPage() {
 
     try {
       const response = await axios.get(
-        `http://${apiHost}:${apiPort}/users/get`
+        `${apiHost}/users/get`
       );
+
 
       if (response.data && Array.isArray(response.data)) {
         const foundUser = response.data.find(
