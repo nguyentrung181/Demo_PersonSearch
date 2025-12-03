@@ -25,7 +25,7 @@ const CameraManagePageAdmin = () => {
     setLoading(true);
     setError("");
     try {
-      const res = await axios.get(`http://${apiHost}:${apiPort}/cameras/get`);
+      const res = await axios.get(`/cameras/get`);
       setCameras(res.data);
       setFilteredCameras(res.data);
     } catch (err) {
@@ -58,7 +58,7 @@ const CameraManagePageAdmin = () => {
   const handleDelete = async (id) => {
     if (!window.confirm("Bạn có chắc chắn muốn xóa camera này không?")) return;
     try {
-      await axios.delete(`http://${apiHost}:${apiPort}/cameras/delete/id/${id}`);
+      await axios.delete(`/cameras/delete/id/${id}`);
       fetchCameraList();
     } catch (error) {
       alert("Không thể xóa camera. Vui lòng thử lại.");

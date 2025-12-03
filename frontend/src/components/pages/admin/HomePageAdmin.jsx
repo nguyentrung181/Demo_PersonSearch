@@ -46,7 +46,7 @@ const HomePageAdmin = () => {
         // const res = await fetch("http://127.0.0.1:8000/cameras/get");
         const res = await fetch(
           // `http://${process.env.REACT_APP_API_HOST}:${process.env.REACT_APP_API_PORT}/cameras/get`
-          `http://${apiHost}:${apiPort}/cameras/get`
+          `/cameras/get`
         );
         if (!res.ok) throw new Error(`API Error: ${res.statusText}`);
         const data = await res.json();

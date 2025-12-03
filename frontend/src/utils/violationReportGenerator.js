@@ -225,7 +225,7 @@ export const getStatusClass = (status) => {
 export const getImageUrl = (imagePath, apiHost, apiPort) => {
   if (!imagePath) return null;
   if (imagePath.startsWith("http")) return imagePath;
-  return `http://${apiHost}:${apiPort}${imagePath}`;
+  return `${imagePath}`;
 };
 
 /**
@@ -238,7 +238,7 @@ export const getImageUrl = (imagePath, apiHost, apiPort) => {
 export const isValidImageUrl = (url, apiHost, apiPort) => {
   if (!url) return false;
   try {
-    const urlObj = new URL(url, `http://${apiHost}:${apiPort}`);
+    const urlObj = new URL(url, window.location.origin);
     return urlObj.pathname && urlObj.pathname.length > 0;
   } catch {
     return false;

@@ -23,7 +23,7 @@ const PersonsPage = () => {
         setLoading(true);
         try {
             const response = await axios.get(
-                `http://${apiHost}:${apiPort}/detect_persons/get/feature/${encodeURIComponent(searchTerm)}?limit=${limit}`
+                `/detect_persons/get/feature/${encodeURIComponent(searchText)}?limit=${limit}`
             );
             setPersons(Array.isArray(response.data) ? response.data : []);
             if (!response.data || response.data.length === 0) {
@@ -45,7 +45,7 @@ const PersonsPage = () => {
             : parseFloat((Math.random() * 0.5).toFixed(2));
         try {
             await axios.put(
-                `http://${apiHost}:${apiPort}/detect_persons/put/id/${person.IdNhanDangNguoi}`,
+                `/detect_persons/put/id/${person.IdNhanDangNguoi}`,
                 { DoTinCay: newDoTinCay }
             );
             setPersons((prev) => {
@@ -89,7 +89,7 @@ const PersonsPage = () => {
                                                 alt="Ảnh nhận dạng"
                                                 src={anh.DuongDan.startsWith('http')
                                                     ? anh.DuongDan
-                                                    : `http://${apiHost}:${apiPort}${anh.DuongDan}`}
+                                                    : `${anh.DuongDan}`}
                                                 onError={e => {
                                                     e.target.onerror = null;
                                                     e.target.src = '/fallback-image.jpg';

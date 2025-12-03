@@ -36,7 +36,7 @@ const ViolationsPageUser = () => {
     try {
       const response = await axios.get(
         // `http://${API_HOST}:${API_PORT}/violations/get`
-        `http://${apiHost}:${apiPort}/violations/get`
+        `/violations/get`
         // `http://${process.env.REACT_APP_API_HOST}:${process.env.REACT_APP_API_PORT}/violations/get`
         // "http://127.0.0.1:8000/violations/get"
       );

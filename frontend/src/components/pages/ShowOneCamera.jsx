@@ -92,7 +92,7 @@ const ShowOneCamera = () => {
     const fetchCamera = async () => {
       try {
         const res = await fetch(
-          `http://${apiHost}:${apiPort}/cameras/get/id/${id}`
+          `/cameras/get/id/${id}`
         );
         if (!res.ok) throw new Error("Không thể tải thông tin camera");
         const data = await res.json();

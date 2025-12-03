@@ -39,7 +39,7 @@ const ViolationsPageAdmin = () => {
     setError("");
     try {
       const response = await axios.get(
-        `http://${apiHost}:${apiPort}/violations/get`
+        `/violations/get`
         // `http://${process.env.REACT_APP_API_HOST}:${process.env.REACT_APP_API_PORT}/violations/get`
         // "http://127.0.0.1:8000/violations/get"
       );
@@ -159,7 +159,7 @@ const ViolationsPageAdmin = () => {
   const handleStatusChange = async (violation, newStatus) => {
     try {
       await axios.put(
-        `http://${apiHost}:${apiPort}/violations/put/status/${violation.IdPhatHien}`,
+        `/violations/put/status/${violation.IdPhatHien}`,
         { TrangThai: newStatus }
       );
       setFilteredViolations(prev =>

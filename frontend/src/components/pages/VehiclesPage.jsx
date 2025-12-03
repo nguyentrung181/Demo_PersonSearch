@@ -19,7 +19,7 @@ const VehiclesPage = () => {
     setLoading(true);
     try {
       const response = await axios.get(
-        `http://${apiHost}:${apiPort}/detect_vehicles/get/plate/${encodeURIComponent(
+        `/detect_vehicles/get/plate/${encodeURIComponent(
           searchTerm
         )}`
       );
@@ -52,7 +52,7 @@ const VehiclesPage = () => {
 
     try {
       await axios.put(
-        `http://${apiHost}:${apiPort}/detect_vehicles/put/${vehicle.IdNhanDangPhuongTien}`,
+        `/detect_vehicles/put/${vehicle.IdNhanDangPhuongTien}`,
         { DoTinCay: parseFloat(newDoTinCay) }
       );
       // Nếu thành công, cập nhật lại state
@@ -97,7 +97,7 @@ const VehiclesPage = () => {
                 //       alt="Ảnh phương tiện"
                 //       src={anh?.DuongDan?.startsWith("http")
                 //         ? anh.DuongDan
-                //         : `http://${apiHost}:${apiPort}${anh.DuongDan}`}
+                //         : `${anh.DuongDan}`}
                 //       style={{ height: 160, objectFit: "cover" }}
                 //     />
                 //   ) : null
@@ -109,7 +109,7 @@ const VehiclesPage = () => {
                       src={
                         anh.DuongDan.startsWith("http")
                           ? anh.DuongDan
-                          : `http://${apiHost}:${apiPort}${anh.DuongDan}`
+                          : `${anh.DuongDan}`
                       }
                       onError={(e) => {
                         e.target.onerror = null;
