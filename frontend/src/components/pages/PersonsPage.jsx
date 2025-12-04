@@ -13,16 +13,26 @@ console.log("API PORT:", process.env.REACT_APP_API_PORT);
 const PersonsPage = () => {
     // Chuẩn hoá URL ảnh (chặn 127.0.0.1)
     const normalizeImageUrl = (path) => {
-        if (!path) return "";
+    if (!path) return "";
 
-        // Nếu backend trả absolute URL (http/https) thì dùng luôn
-        if (path.startsWith("http://") || path.startsWith("https://")) {
-            return path;
-        }
+    // Nếu là absolute URL thì dùng luôn
+    if (path.startsWith("http://") || path.startsWith("https://")) {
+        return path;
+    }
 
-        // Nếu backend trả relative path như "Images/HoGuom_00/img01.jpg"
-        return path.startsWith("/") ? path : `/${path}`;
+    // Nếu DB đang lưu "images/HoGuom_00/00317_....jpg"
+    // → ta muốn thành "/images/images/HoGuom_00/00317_....jpg"
+    if (path.startsWith("images/")) {
+        return `/images/${path}`;            // => /images/images/HoGuom_00/...
+    }
+    if (path.startsWith("Images/")) {      // phòng khi viết hoa
+        return `/images/${path}`;
+    }
+
+    // Các trường hợp khác: coi như đang nằm trực tiếp trong thư mục static
+    return `/images/${path}`;
     };
+
 
     const [searchTerm, setSearchTerm] = useState('');
     const [persons, setPersons] = useState([]);
