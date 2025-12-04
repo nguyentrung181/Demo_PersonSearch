@@ -139,6 +139,37 @@ const HomePageUser = () => {
     if (isStreamUrl(url)) return 'stream';
     return 'unknown';
   };
+    const normalizeMediaUrl = (ip) => {
+      if (!ip) return "";
+
+      // Nếu đã là URL đầy đủ
+      if (ip.startsWith("http://") || ip.startsWith("https://")) {
+        try {
+          const u = new URL(ip);
+          // Nếu là 127.0.0.1 / localhost -> chỉ lấy path, để nginx host phục vụ
+          if (u.hostname === "127.0.0.1" || u.hostname === "localhost") {
+            return u.pathname + u.search;
+          }
+          // Còn lại dùng luôn
+          return ip;
+        } catch (e) {
+          // Nếu new URL lỗi, xử lý tiếp như bên dưới
+        }
+      }
+
+      // Nếu là dạng "127.0.0.1:8000/videos/..." hoặc "videos/..."
+      const lower = ip.toLowerCase();
+      const idxVideos = lower.indexOf("/videos/");
+      const idxImages = lower.indexOf("/images/");
+      const idxImages2 = lower.indexOf("/images/");
+
+      if (idxVideos !== -1) return ip.substring(idxVideos);
+      if (idxImages !== -1) return ip.substring(idxImages);
+      if (idxImages2 !== -1) return ip.substring(idxImages2);
+
+      // Mặc định: coi như relative path
+      return ip.startsWith("/") ? ip : `/${ip}`;
+    };
 
   if (loading) {
     return (
@@ -263,7 +294,7 @@ const HomePageUser = () => {
                       case 'video':
                         return (
                           <video
-                            src={`http://${camera.IpCamera}`}
+                            src={normalizeMediaUrl(camera.IpCamera)}
                             className="camera-video"
                             controls
                             autoPlay
@@ -283,7 +314,7 @@ const HomePageUser = () => {
                       case 'stream':
                         return (
                           <img
-                            src={`http://${camera.IpCamera}`}
+                            src={normalizeMediaUrl(camera.IpCamera)}
                             alt={`Camera Stream ${camera.ViTriLapDat}`}
                             className="camera-video"
                             onError={(e) => {
@@ -300,7 +331,7 @@ const HomePageUser = () => {
                       case 'image':
                         return (
                           <img
-                            src={`http://${camera.IpCamera}`}
+                            src={normalizeMediaUrl(camera.IpCamera)}
                             alt={`Camera ${camera.ViTriLapDat}`}
                             className="camera-video"
                             onError={(e) => {

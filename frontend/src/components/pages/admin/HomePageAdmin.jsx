@@ -155,6 +155,30 @@ const HomePageAdmin = () => {
     if (isStreamUrl(url)) return 'stream';
     return 'unknown';
   };
+    const normalizeMediaUrl = (ip) => {
+      if (!ip) return "";
+
+      if (ip.startsWith("http://") || ip.startsWith("https://")) {
+        try {
+          const u = new URL(ip);
+          if (u.hostname === "127.0.0.1" || u.hostname === "localhost") {
+            return u.pathname + u.search;
+          }
+          return ip;
+        } catch (e) {}
+      }
+
+      const lower = ip.toLowerCase();
+      const idxVideos = lower.indexOf("/videos/");
+      const idxImages = lower.indexOf("/images/");
+      const idxImages2 = lower.indexOf("/images/");
+
+      if (idxVideos !== -1) return ip.substring(idxVideos);
+      if (idxImages !== -1) return ip.substring(idxImages);
+      if (idxImages2 !== -1) return ip.substring(idxImages2);
+
+      return ip.startsWith("/") ? ip : `/${ip}`;
+    };
 
   if (loading) {
     return (
@@ -279,7 +303,7 @@ const HomePageAdmin = () => {
                       case 'video':
                         return (
                           <video
-                            src={`http://${camera.IpCamera}`}
+                            src={normalizeMediaUrl(camera.IpCamera)}
                             className="camera-video"
                             controls
                             autoPlay
@@ -299,7 +323,7 @@ const HomePageAdmin = () => {
                       case 'stream':
                         return (
                           <img
-                            src={`http://${camera.IpCamera}`}
+                            src={normalizeMediaUrl(camera.IpCamera)}
                             alt={`Camera Stream ${camera.ViTriLapDat}`}
                             className="camera-video"
                             onError={(e) => {
@@ -316,7 +340,7 @@ const HomePageAdmin = () => {
                       case 'image':
                         return (
                           <img
-                            src={`http://${camera.IpCamera}`}
+                            src={normalizeMediaUrl(camera.IpCamera)}
                             alt={`Camera ${camera.ViTriLapDat}`}
                             className="camera-video"
                             onError={(e) => {

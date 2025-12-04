@@ -11,6 +11,19 @@ console.log("API PORT:", process.env.REACT_APP_API_PORT);
 
 
 const PersonsPage = () => {
+    // Chuẩn hoá URL ảnh (chặn 127.0.0.1)
+    const normalizeImageUrl = (path) => {
+        if (!path) return "";
+
+        // Nếu backend trả absolute URL (http/https) thì dùng luôn
+        if (path.startsWith("http://") || path.startsWith("https://")) {
+            return path;
+        }
+
+        // Nếu backend trả relative path như "Images/HoGuom_00/img01.jpg"
+        return path.startsWith("/") ? path : `/${path}`;
+    };
+
     const [searchTerm, setSearchTerm] = useState('');
     const [persons, setPersons] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -104,9 +117,7 @@ const PersonsPage = () => {
                                         <div style={{ height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: '#f5f5f5' }}>
                                             <img
                                                 alt="Ảnh nhận dạng"
-                                                src={anh.DuongDan.startsWith('http')
-                                                    ? anh.DuongDan
-                                                    : `${anh.DuongDan}`}
+                                                src={normalizeImageUrl(anh?.DuongDan)}
                                                 onError={e => {
                                                     e.target.onerror = null;
                                                     e.target.src = '/fallback-image.jpg';
