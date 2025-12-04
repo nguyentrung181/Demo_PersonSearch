@@ -17,27 +17,43 @@ const PersonsPage = () => {
     const [limit, setLimit] = useState(10);
 
     const handleSearch = async () => {
-         if (!searchTerm.trim()) {
+    if (!searchTerm.trim()) {
         message.warning("Vui lòng nhập mô tả trước khi tìm kiếm.");
         return;
     }
-        setLoading(true);
-        try {
-            const response = await axios.get(
-                `/detect_persons/get/feature/${encodeURIComponent(searchTerm)}?limit=${limit}`
-            );
-            setPersons(Array.isArray(response.data) ? response.data : []);
-            if (!response.data || response.data.length === 0) {
-                message.info('Không tìm thấy người phù hợp với mô tả này.');
-            }
-        } catch (error) {
-            console.error("Lỗi:", error);
-            message.error('Không thể lấy dữ liệu người nhận dạng.');
-            setPersons([]);
-        } finally {
-            setLoading(false);
+
+    setLoading(true);
+    try {
+        const url = `/detect_persons/get/feature/${encodeURIComponent(searchTerm)}?limit=${limit}`;
+        console.log("CALL API:", url);
+
+        const response = await axios.get(url);
+        console.log("RAW RESPONSE DATA:", response.data);
+
+        const data = response.data;
+
+        // Nếu backend trả thẳng mảng -> dùng luôn
+        // Nếu trả dạng { results: [...] } -> lấy results
+        const personsList = Array.isArray(data)
+        ? data
+        : (data.results || data.items || []);
+
+        console.log("PARSED PERSONS LIST:", personsList);
+
+        setPersons(personsList);
+
+        if (!personsList || personsList.length === 0) {
+        message.info("Không tìm thấy người phù hợp với mô tả này.");
         }
+    } catch (error) {
+        console.error("Lỗi:", error);
+        message.error("Không thể lấy dữ liệu người nhận dạng.");
+        setPersons([]);
+    } finally {
+        setLoading(false);
+    }
     };
+
 
     const updateDoTinCay = async (index, isTrust) => {
         const person = persons[index];
