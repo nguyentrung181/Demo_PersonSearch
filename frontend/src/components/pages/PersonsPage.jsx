@@ -44,12 +44,15 @@ const PersonsPage = () => {
     const [persons, setPersons] = useState([]);
     const [loading, setLoading] = useState(false);
     const [limit, setLimit] = useState(10);
+    const [queryTime, setQueryTime] = useState(null);
 
     const handleSearch = async () => {
     if (!searchTerm.trim()) {
         message.warning("Vui lòng nhập mô tả trước khi tìm kiếm.");
         return;
     }
+    
+    const start = performance.now();   // ⭐ Bắt đầu đo thời gian
 
     setLoading(true);
     try {
@@ -57,6 +60,14 @@ const PersonsPage = () => {
         console.log("CALL API:", url);
 
         const response = await axios.get(url);
+
+        const end = performance.now();
+
+        const duration = (end - start).toFixed(1);
+        console.log("⏱️ Query time:", duration, "ms");
+
+        setQueryTime(duration); 
+
         console.log("RAW RESPONSE DATA:", response.data);
 
         const data = response.data;
@@ -161,8 +172,8 @@ const PersonsPage = () => {
                                     optionType="button"
                                     buttonStyle="solid"
                                 >
-                                    <Radio.Button value="trust">Tin cậy</Radio.Button>
-                                    <Radio.Button value="not_trust">Không tin cậy</Radio.Button>
+                                    <Radio.Button value="trust">Phù hợp</Radio.Button>
+                                    <Radio.Button value="not_trust">Không phù hợp</Radio.Button>
                                 </Radio.Group>
                                 {/* <p><b>Trang phục:</b> {DacTrung?.TrangPhuc || 'Không rõ'}</p>
                                 <p><b>Phụ kiện:</b> {DacTrung?.PhuKien || 'Không rõ'}</p>
@@ -218,6 +229,17 @@ const PersonsPage = () => {
                     Tìm kiếm
                 </Button>
             </div>
+            {queryTime && (
+                <div
+                    style={{
+                        marginBottom: 16,
+                        fontStyle: "italic",
+                        color: "#555",
+                    }}
+                >
+                    ⏱️ Thời gian hệ thống xử lý truy vấn: <b>{queryTime} ms</b>
+                </div>
+            )}
             <Spin spinning={loading}>
                 {renderPersonCards()}
             </Spin>
