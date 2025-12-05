@@ -11,26 +11,32 @@ console.log("API PORT:", process.env.REACT_APP_API_PORT);
 
 
 const PersonsPage = () => {
-    // Chuẩn hoá URL ảnh (chặn 127.0.0.1)
-    // Chuẩn hoá URL ảnh
-    const normalizeImageUrl = (path) => {
-    if (!path) return "";
+    // Chuẩn hoá URL ảnh từ backend
+    const normalizeImageUrl = (rawPath) => {
+    if (!rawPath) return "";
+
+    let path = rawPath.trim();
+    console.log("RAW IMG PATH:", path);   // debug
 
     // Nếu là absolute URL thì dùng luôn
-    if (path.startsWith("http://") || path.startsWith("https://")) {
+    if (/^https?:\/\//i.test(path)) {
+        console.log(" => final URL (absolute):", path);
         return path;
     }
 
-    // Đảm bảo chỉ có đúng 1 dấu "/" ở đầu,
-    // còn lại giữ nguyên path mà backend trả về
-    if (path.startsWith("/")) {
-        return path;                // ví dụ: /images/HoGuom_00/00317_00010260.jpg
-    }
+    // Bỏ mọi dấu ./ hoặc / ở đầu
+    path = path.replace(/^\.?\/*/, "");
 
-    // ví dụ: "images/HoGuom_00/00317_00010260.jpg" -> "/images/HoGuom_00/00317_00010260.jpg"
-    return `/${path}`;
+    // Nếu path bắt đầu bằng Images/ hoặc images/ thì bỏ prefix đó
+    // VD: "images/HoGuom_00/00317_..." -> "HoGuom_00/00317_..."
+    path = path.replace(/^(Images|images)\//, "");
+
+    // Gắn prefix /images/ để trỏ vào nginx alias
+    const finalUrl = `/images/${path}`;   // -> /images/HoGuom_00/00317_00010260.jpg
+    console.log(" => final URL:", finalUrl);
+
+    return finalUrl;
     };
-
 
 
     const [searchTerm, setSearchTerm] = useState('');
