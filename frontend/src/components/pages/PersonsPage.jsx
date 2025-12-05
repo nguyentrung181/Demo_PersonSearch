@@ -16,27 +16,28 @@ const PersonsPage = () => {
     if (!rawPath) return "";
 
     let path = rawPath.trim();
-    console.log("RAW IMG PATH:", path);   // debug
+    console.log("RAW IMG PATH:", path);
 
-    // Nếu là absolute URL thì dùng luôn
+    // Nếu absolute URL thì dùng luôn
     if (/^https?:\/\//i.test(path)) {
         console.log(" => final URL (absolute):", path);
         return path;
     }
 
-    // Bỏ mọi dấu ./ hoặc / ở đầu
-    path = path.replace(/^\.?\/*/, "");
+    // Bỏ mọi dấu "/" ở đầu ("/images/HoGuom_00/..." -> "images/HoGuom_00/...")
+    path = path.replace(/^\/+/, "");
 
-    // Nếu path bắt đầu bằng Images/ hoặc images/ thì bỏ prefix đó
-    // VD: "images/HoGuom_00/00317_..." -> "HoGuom_00/00317_..."
-    path = path.replace(/^(Images|images)\//, "");
+    // Bỏ MỌI prefix "images/" lặp ở đầu:
+    // "images/HoGuom_00/..."         -> "HoGuom_00/..."
+    // "images/images/HoGuom_00/..."  -> "HoGuom_00/..."
+    path = path.replace(/^(images\/)+/i, "");
 
-    // Gắn prefix /images/ để trỏ vào nginx alias
-    const finalUrl = `/images/${path}`;   // -> /images/HoGuom_00/00317_00010260.jpg
+    // Gắn prefix đúng với nginx alias
+    const finalUrl = `/images/${path}`;       // -> /images/HoGuom_00/00317_00010260.jpg
     console.log(" => final URL:", finalUrl);
-
     return finalUrl;
     };
+
 
 
     const [searchTerm, setSearchTerm] = useState('');
