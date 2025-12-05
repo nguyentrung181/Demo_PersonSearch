@@ -172,7 +172,7 @@ const PersonsPage = () => {
                                     <p key={index}><b>Mô tả:</b> {caption}</p>
                                 ))} */}
                                                                 
-                                {DacTrung?.captions && DacTrung.captions.length > 0 && (
+                                {/*{DacTrung?.captions && DacTrung.captions.length > 0 && (
                                     <div style={{ marginTop: '8px' }}>
                                         <b>Mô tả:</b>
                                         <ul style={{ paddingLeft: '20px', marginBottom: '0', marginTop: '4px' }}>
@@ -181,7 +181,7 @@ const PersonsPage = () => {
                                             ))}
                                         </ul>
                                     </div>
-                                )}
+                                )}*/}
                                 <p><b>Thời gian nhận dạng:</b> {ThoiGian ? new Date(ThoiGian).toLocaleString('vi-VN') : 'Không rõ'}</p>
                                 <p><b>Vị trí nhận dạng:</b> {ViTri || 'Không rõ'}</p>
                                 {/* <p><b>Độ tin cậy:</b> {DoTinCay !== undefined ? Number(DoTinCay).toFixed(2) : 'Không rõ'}</p> */}
