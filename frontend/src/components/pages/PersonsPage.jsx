@@ -130,18 +130,29 @@ const PersonsPage = () => {
             );
         }
         return (
-            <Row gutter={[16, 16]}>
+            <div className="person-grid">
                 {persons.map((item, index) => {
                     const { Tuoi, GioiTinh, DacTrung, ThoiGian, ViTri, DoTinCay, anh } = item;
                     const camera = anh?.camera;
                     return (
-                        <Col xs={24} sm={12} md={8} lg={6} key={item.IdNhanDangNguoi || index}>
+                        <div
+                            className="person-card-wrapper"
+                            key={item.IdNhanDangNguoi || index}
+                        >
                             <Card
                                 hoverable
-                                // title={`Tuổi: ${Tuoi || '?'} - ${GioiTinh === "Nam" ? "Nam" : (GioiTinh === "Nu" ? "Nữ" : "Khác") || '?'}`}
                                 cover={
                                     anh?.DuongDan ? (
-                                        <div style={{ height: 200, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: '#f5f5f5' }}>
+                                        <div
+                                            style={{
+                                                height: 200,
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                                overflow: 'hidden',
+                                                background: '#f5f5f5',
+                                            }}
+                                        >
                                             <img
                                                 alt="Ảnh nhận dạng"
                                                 src={normalizeImageUrl(anh?.DuongDan)}
@@ -149,11 +160,24 @@ const PersonsPage = () => {
                                                     e.target.onerror = null;
                                                     e.target.src = '/fallback-image.jpg';
                                                 }}
-                                                style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', transform: 'scale(1)' }}
+                                                style={{
+                                                    maxWidth: '100%',
+                                                    maxHeight: '100%',
+                                                    objectFit: 'contain',
+                                                    transform: 'scale(1)',
+                                                }}
                                             />
                                         </div>
                                     ) : (
-                                        <div style={{ height: 200, background: '#eee', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                        <div
+                                            style={{
+                                                height: 200,
+                                                background: '#eee',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'center',
+                                            }}
+                                        >
                                             Không có ảnh
                                         </div>
                                     )
@@ -161,48 +185,48 @@ const PersonsPage = () => {
                             >
                                 <Radio.Group
                                     style={{ marginBottom: 8 }}
-                                    onChange={e => updateDoTinCay(index, e.target.value === 'trust')}
+                                    onChange={e =>
+                                        updateDoTinCay(index, e.target.value === 'trust')
+                                    }
                                     value={
                                         item.DoTinCay >= 0.8
                                             ? 'trust'
                                             : item.DoTinCay <= 0.5
-                                                ? 'not_trust'
-                                                : null
+                                            ? 'not_trust'
+                                            : null
                                     }
                                     optionType="button"
                                     buttonStyle="solid"
                                 >
                                     <Radio.Button value="trust">Phù hợp</Radio.Button>
-                                    <Radio.Button value="not_trust">Không phù hợp</Radio.Button>
+                                    <Radio.Button value="not_trust">
+                                        Không phù hợp
+                                    </Radio.Button>
                                 </Radio.Group>
-                                {/* <p><b>Trang phục:</b> {DacTrung?.TrangPhuc || 'Không rõ'}</p>
-                                <p><b>Phụ kiện:</b> {DacTrung?.PhuKien || 'Không rõ'}</p>
-                                <p><b>Hình dáng:</b> {DacTrung?.HinhDang || 'Không rõ'}</p>
-                                <p><b>Tóc:</b> {DacTrung?.Toc || 'Không rõ'}</p> */}
-                                {/* {DacTrung?.captions?.map((caption, index) => (
-                                    <p key={index}><b>Mô tả:</b> {caption}</p>
-                                ))} */}
-                                                                
-                                {/*{DacTrung?.captions && DacTrung.captions.length > 0 && (
-                                    <div style={{ marginTop: '8px' }}>
-                                        <b>Mô tả:</b>
-                                        <ul style={{ paddingLeft: '20px', marginBottom: '0', marginTop: '4px' }}>
-                                            {DacTrung.captions.map((caption, index) => (
-                                                <li key={index} style={{ marginBottom: '4px' }}>{caption}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}*/}
-                                <p><b>Thời gian nhận dạng:</b> {ThoiGian ? new Date(ThoiGian).toLocaleString('vi-VN') : 'Không rõ'}</p>
-                                <p><b>Vị trí nhận dạng:</b> {ViTri || 'Không rõ'}</p>
-                                {/* <p><b>Độ tin cậy:</b> {DoTinCay !== undefined ? Number(DoTinCay).toFixed(2) : 'Không rõ'}</p> */}
-                                <p><b>Thời gian ảnh:</b> {anh?.ThoiGian ? new Date(anh.ThoiGian).toLocaleString('vi-VN') : 'Không có'}</p>
-                                <p><b>IP Camera:</b> {camera?.IpCamera || 'Không rõ'}</p>
+
+                                <p>
+                                    <b>Thời gian nhận dạng:</b>{' '}
+                                    {ThoiGian
+                                        ? new Date(ThoiGian).toLocaleString('vi-VN')
+                                        : 'Không rõ'}
+                                </p>
+                                <p>
+                                    <b>Vị trí nhận dạng:</b> {ViTri || 'Không rõ'}
+                                </p>
+                                <p>
+                                    <b>Thời gian ảnh:</b>{' '}
+                                    {anh?.ThoiGian
+                                        ? new Date(anh.ThoiGian).toLocaleString('vi-VN')
+                                        : 'Không có'}
+                                </p>
+                                <p>
+                                    <b>IP Camera:</b> {camera?.IpCamera || 'Không rõ'}
+                                </p>
                             </Card>
-                        </Col>
+                        </div>
                     );
                 })}
-            </Row>
+            </div>
         );
     };
 

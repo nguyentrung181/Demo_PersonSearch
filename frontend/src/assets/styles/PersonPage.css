@@ -109,3 +109,34 @@
 .person-details .detail-card p {
     margin-bottom: 8px;
 }
+.person-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px; /* giống gutter */
+}
+
+/* 5 card trên 1 hàng ở màn lớn */
+.person-card-wrapper {
+  flex: 0 0 calc(20% - 16px); /* ~20% chiều rộng, trừ gap */
+}
+
+/* Responsive: tablet ~ 3 card / hàng */
+@media (max-width: 1200px) {
+  .person-card-wrapper {
+    flex: 0 0 calc(33.333% - 16px);
+  }
+}
+
+/* Mobile lớn: 2 card / hàng */
+@media (max-width: 768px) {
+  .person-card-wrapper {
+    flex: 0 0 calc(50% - 16px);
+  }
+}
+
+/* Mobile nhỏ: 1 card / hàng */
+@media (max-width: 480px) {
+  .person-card-wrapper {
+    flex: 0 0 100%;
+  }
+}
