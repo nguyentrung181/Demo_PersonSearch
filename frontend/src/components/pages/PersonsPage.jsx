@@ -15,28 +15,27 @@ const PersonsPage = () => {
     const normalizeImageUrl = (rawPath) => {
     if (!rawPath) return "";
 
-    let path = rawPath.trim();
+    let path = String(rawPath).trim();
     console.log("RAW IMG PATH:", path);
 
-    // Nếu absolute URL thì dùng luôn
-    if (/^https?:\/\//i.test(path)) {
-        console.log(" => final URL (absolute):", path);
-        return path;
-    }
+    // absolute URL => dùng luôn
+    if (/^https?:\/\//i.test(path)) return path;
 
-    // Bỏ mọi dấu "/" ở đầu ("/images/HoGuom_00/..." -> "images/HoGuom_00/...")
+    // bỏ mọi "/" đầu
     path = path.replace(/^\/+/, "");
 
-    // Bỏ MỌI prefix "images/" lặp ở đầu:
-    // "images/HoGuom_00/..."         -> "HoGuom_00/..."
-    // "images/images/HoGuom_00/..."  -> "HoGuom_00/..."
+    // ✅ xoá mọi prefix "images/" lặp (kể cả khi backend trả "images/images/..." hoặc "/images/images/...")
+    // lúc này path đã không còn "/" đầu nên chỉ cần xử lý "images/"
     path = path.replace(/^(images\/)+/i, "");
 
-    // Gắn prefix đúng với nginx alias
-    const finalUrl = `/images/${path}`;       // -> /images/HoGuom_00/00317_00010260.jpg
-    console.log(" => final URL:", finalUrl);
+    // ✅ nếu backend lỡ trả "static/images/..." thì bạn có thể thêm rule nếu cần (tuỳ bạn)
+    // path = path.replace(/^static\/images\/+/i, "");
+
+    const finalUrl = `/images/${path}`;
+    console.log("=> final URL:", finalUrl);
     return finalUrl;
     };
+
 
 
 
