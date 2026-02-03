@@ -117,6 +117,20 @@ const PersonsPage = () => {
             message.error('Cập nhật độ tin cậy thất bại!');
         }
     };
+    const cleanDisplay = (s) => {
+        if (s == null) return "";
+        let t = String(s).trim();
+
+        // bỏ bọc "..." nếu có
+        if (t.length >= 2 && t.startsWith('"') && t.endsWith('"')) {
+            t = t.slice(1, -1).trim();
+        }
+
+        // phòng trường hợp có \" trong string
+        t = t.replace(/\\"/g, '"');
+
+        return t;
+        };
 
     const renderPersonCards = () => {
         if (persons.length === 0) {
@@ -210,7 +224,7 @@ const PersonsPage = () => {
                                         : 'Không rõ'}
                                 </p>
                                 <p>
-                                    <b>Vị trí nhận dạng:</b> {ViTri || 'Không rõ'}
+                                    <b>Vị trí nhận dạng:</b> {cleanDisplay(ViTri) || 'Không rõ'}
                                 </p>
                                 <p>
                                     <b>Thời gian ảnh:</b>{' '}
