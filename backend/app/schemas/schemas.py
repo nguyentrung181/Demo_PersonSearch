@@ -67,7 +67,14 @@ class CameraFilter(BaseSchema):
     TrangThaiCamera: Optional[str] = None
     IpCamera: Optional[Union[str, IPvAnyAddress]] = None
     ViTriLapDat: Optional[str] = None
-    
+class CameraOut(BaseModel):
+    IdCamera: int
+    IpCamera: Optional[str] = None
+    ViTriLapDat: Optional[str] = None
+    TrangThaiCamera: Optional[str] = None
+
+    class Config:
+        from_attributes = True  # pydantic v2   
     
     
 
@@ -99,7 +106,17 @@ class AnhFilter(BaseSchema):
     ThoiGian: Optional[datetime] = None
     DuongDan: Optional[str] = None
     KichThuoc: Optional[float] = None
+class AnhOut(BaseModel):
+    IdAnh: int
+    IdCamera: Optional[int] = None
+    ThoiGian: Optional[datetime] = None
+    DuongDan: Optional[str] = None
+    KichThuoc: Optional[float] = None
 
+    camera: Optional[CameraOut] = None
+
+    class Config:
+        from_attributes = True
 
 
 class TaiKhoanBase(BaseSchema):
@@ -377,6 +394,11 @@ class NhanDangNguoiBase(BaseSchema):
     DoTinCay: Optional[float] = None
     IdAnh: Optional[int] = None
     IdCamera: Optional[int] = None
+    anh: Optional[AnhOut] = None
+
+    class Config:
+        from_attributes = True
+        
 class NhanDangNguoiCreate(NhanDangNguoiBase):
     IdCamera: int
     IdAnh: int
