@@ -29,9 +29,20 @@ def get_db():
     finally:
         db.close()
 
+from sqlalchemy.orm import selectinload
+
 @router.get("/get", response_model=List[schemas.NhanDangNguoi], response_model_exclude_none=True)
 def get_all_persons(skip: int = 0, limit: int = 10, db: Session = Depends(get_db)):
-    return db.query(models.NhanDangNguoi).offset(skip).limit(limit).all()
+    q = (
+        db.query(models.NhanDangNguoi)
+        .options(
+            selectinload(models.NhanDangNguoi.anh)
+            .selectinload(models.Anh.camera)
+        )
+        .offset(skip).limit(limit)
+    )
+    return q.all()
+
 
 @router.get("/get/id/{detect_person_id}", response_model=schemas.NhanDangNguoi)
 def get_person(detect_person_id: int, db: Session = Depends(get_db)):

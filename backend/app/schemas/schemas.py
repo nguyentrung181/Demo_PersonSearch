@@ -375,6 +375,8 @@ class NhanDangNguoiBase(BaseSchema):
     ThoiGian: datetime
     ViTri: Optional[str] = None
     DoTinCay: Optional[float] = None
+    IdAnh: Optional[int] = None
+    IdCamera: Optional[int] = None
 class NhanDangNguoiCreate(NhanDangNguoiBase):
     IdCamera: int
     IdAnh: int
