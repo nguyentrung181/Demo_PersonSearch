@@ -216,7 +216,11 @@ const PersonsPage = () => {
                                         Không phù hợp
                                     </Radio.Button>
                                 </Radio.Group>
-
+                                {/* ===========================
+                                    TEMP: Ẩn thông tin chi tiết
+                                    (thời gian/vị trí/thời gian ảnh/ip camera)
+                                    =========================== */}
+                                {/*
                                 <p>
                                     <b>Thời gian nhận dạng:</b>{' '}
                                     {ThoiGian
@@ -235,6 +239,7 @@ const PersonsPage = () => {
                                 <p>
                                     <b>IP Camera:</b> {camera?.IpCamera || 'Không rõ'}
                                 </p>
+                                */}
                             </Card>
                         </div>
                     );
