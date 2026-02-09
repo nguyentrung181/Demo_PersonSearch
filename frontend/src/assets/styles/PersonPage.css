@@ -1,126 +1,177 @@
 .person-search-container {
-    padding: 20px;
-    font-size: 20px;
+  padding: 20px;
+  font-size: 20px;
 }
 
 .search-bar {
-    display: flex;
-    gap: 10px;
-    margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .search-bar input[type="text"] {
-    flex-grow: 1;
-    padding: 10px;
-    font-size: 20px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+  flex-grow: 1;
+  padding: 10px;
+  font-size: 20px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 .search-bar select {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 .search-bar button {
-    padding: 10px 15px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    font-size: 20px;
-    border-radius: 4px;
-    cursor: pointer;
+  padding: 10px 15px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  font-size: 20px;
+  border-radius: 4px;
+  cursor: pointer;
 }
 
 .search-results h2 {
-    margin-top: 0;
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 10px;
-    margin-bottom: 15px;
+  margin-top: 0;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
 }
+
 .person-list {
-    list-style: none;
-    padding: 0;
+  list-style: none;
+  padding: 0;
 }
 
 .person-list li {
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    margin-bottom: 10px;
-    padding: 10px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
 }
 
 .person-list li.selected {
-    background-color: #e0f7fa;
+  background-color: #e0f7fa;
 }
 
 .person-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .person-info img {
-    width: 80px;
-    height: 80px;
-    border-radius: 50%;
-    object-fit: cover;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .person-info .details h3 {
-    margin-top: 0;
-    margin-bottom: 5px;
+  margin-top: 0;
+  margin-bottom: 5px;
 }
 
 .person-details {
-    margin-top: 20px;
-    padding: 15px;
-    background-color: white;
-    border-radius: 4px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+  padding: 15px;
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .person-details h2 {
-    margin-top: 0;
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 10px;
-    margin-bottom: 15px;
+  margin-top: 0;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
 }
 
 .person-details .detail-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .person-details .detail-card .large-image {
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    object-fit: cover;
-    margin-bottom: 10px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
 }
 
 .person-details .detail-card p {
-    margin-bottom: 8px;
+  margin-bottom: 8px;
 }
+
+/* =========================
+   GRID (5 cards / row)
+   ========================= */
 .person-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px; /* giống gutter */
+  gap: 16px;
+  align-items: stretch;
 }
 
 /* 5 card trên 1 hàng ở màn lớn */
 .person-card-wrapper {
-  flex: 0 0 calc(20% - 16px); /* ~20% chiều rộng, trừ gap */
+  flex: 0 0 calc(20% - 16px);
+  display: flex;               /* để card stretch */
 }
 
-/* Responsive: tablet ~ 3 card / hàng */
+/* Card ôm vừa nội dung, không dư chiều cao */
+.person-card-wrapper .ant-card {
+  width: 100%;
+  height: auto;                /* QUAN TRỌNG */
+}
+
+/* Giảm padding để card gọn */
+.person-card-wrapper .ant-card-body {
+  padding: 12px;               /* gọn hơn default */
+}
+
+/* Ảnh trong cover căn giữa, không làm card kéo dài */
+.person-card-wrapper .ant-card-cover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================
+   BUTTONS: Phù hợp / Không phù hợp cùng 1 hàng
+   ========================= */
+.person-card-wrapper .ant-radio-group {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  width: 100%;
+  flex-wrap: nowrap;            /* không xuống dòng */
+}
+
+/* Cho 2 nút chia đều cho đẹp, tránh thừa khoảng trắng */
+.person-card-wrapper .ant-radio-button-wrapper {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+}
+
+/* Nếu vẫn thấy card dư do margin mặc định của <p> */
+.person-card-wrapper p {
+  margin: 0 0 6px 0;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+/* Tablet ~ 3 card / hàng */
 @media (max-width: 1200px) {
   .person-card-wrapper {
     flex: 0 0 calc(33.333% - 16px);
