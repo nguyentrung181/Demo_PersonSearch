@@ -36,9 +36,6 @@ const PersonsPage = () => {
     return finalUrl;
     };
 
-
-
-
     const [searchTerm, setSearchTerm] = useState('');
     const [persons, setPersons] = useState([]);
     const [loading, setLoading] = useState(false);
@@ -196,26 +193,27 @@ const PersonsPage = () => {
                                     )
                                 }
                             >
-                                <Radio.Group
-                                    style={{ marginBottom: 8 }}
-                                    onChange={e =>
-                                        updateDoTinCay(index, e.target.value === 'trust')
-                                    }
-                                    value={
-                                        item.DoTinCay >= 0.8
-                                            ? 'trust'
-                                            : item.DoTinCay <= 0.5
-                                            ? 'not_trust'
-                                            : null
-                                    }
-                                    optionType="button"
-                                    buttonStyle="solid"
-                                >
-                                    <Radio.Button value="trust">Phù hợp</Radio.Button>
-                                    <Radio.Button value="not_trust">
-                                        Không phù hợp
-                                    </Radio.Button>
-                                </Radio.Group>
+                                <div className="match-actions">
+                                    <Radio.Group
+                                        optionType="button"
+                                        buttonStyle="solid"
+                                        size="middle"
+                                        onChange={e =>
+                                            updateDoTinCay(index, e.target.value === 'trust')
+                                        }
+                                        value={
+                                            item.DoTinCay >= 0.8
+                                                ? 'trust'
+                                                : item.DoTinCay <= 0.5
+                                                ? 'not_trust'
+                                                : null
+                                        }
+                                    >
+                                        <Radio.Button value="trust">Phù hợp</Radio.Button>
+                                        <Radio.Button value="not_trust">Không phù hợp</Radio.Button>
+                                    </Radio.Group>
+                                </div>
+
                                 {/* ===========================
                                     TEMP: Ẩn thông tin chi tiết
                                     (thời gian/vị trí/thời gian ảnh/ip camera)
