@@ -150,17 +150,17 @@
    ========================= */
 .person-card-wrapper .ant-radio-group {
   display: flex;
-  gap: 6px;
-  justify-content: center;
   width: 100%;
-  flex-wrap: nowrap;            /* không xuống dòng */
+  gap: 8px;
+  flex-wrap: nowrap;        /* ❗ không cho xuống dòng */
 }
 
 /* Cho 2 nút chia đều cho đẹp, tránh thừa khoảng trắng */
-.person-card-wrapper .ant-radio-button-wrapper {
-  flex: 1;
-  text-align: center;
-  padding: 0 8px;
+.person-card-wrapper .ant-radio-group {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  flex-wrap: nowrap;        /* ❗ không cho xuống dòng */
 }
 
 /* Nếu vẫn thấy card dư do margin mặc định của <p> */
