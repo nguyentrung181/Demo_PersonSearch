@@ -480,9 +480,9 @@ class NhanDangNguoiSearchOut(BaseModel):
     ThoiGian: datetime
     ViTri: Optional[str] = None
     DoTinCay: Optional[float] = None
-
+    
     DacTrung: Optional[dict] = None
-    anh: Optional[AnhSchema] = None
+    anh: Optional[AnhOut] = None
 
     class Config:
         orm_mode = True

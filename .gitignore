@@ -21,3 +21,29 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+### Python ###
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+### Checkpoints / model weights (not in the repo) ###
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.zip
+*.rar
+m_siglip_checkpoints/
+
+### Data (images, videos, embedding index; stored separately) ###
+backend/app/Images/
+backend/app/videos/
+backend/app/ai_model/index/
+
+### Build output, logs ###
+frontend/build/
+frontend/node_modules/
+*.log
+backend/log.txt

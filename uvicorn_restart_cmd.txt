@@ -1,0 +1,1 @@
+/mnt/data/trungnguyenbk/sigM_ps/DATN/backend/venv/bin/python3 /mnt/data/trungnguyenbk/sigM_ps/DATN/backend/venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 cwd: /mnt/data/trungnguyenbk/sigM_ps/DATN/backend

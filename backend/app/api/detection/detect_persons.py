@@ -39,14 +39,23 @@ def get_all_persons(skip: int = 0, limit: int = 10, db: Session = Depends(get_db
             selectinload(models.NhanDangNguoi.anh)
             .selectinload(models.Anh.camera)
         )
-        .offset(skip).limit(limit)
+        .offset(skip)
+        .limit(limit)
     )
     return q.all()
 
 
-@router.get("/get/id/{detect_person_id}", response_model=schemas.NhanDangNguoi)
+@router.get("/get/id/{detect_person_id}", response_model=schemas.NhanDangNguoi, response_model_exclude_none=True)
 def get_person(detect_person_id: int, db: Session = Depends(get_db)):
-    person = db.query(models.NhanDangNguoi).filter(models.NhanDangNguoi.IdNhanDangNguoi == detect_person_id).first()
+    person = (
+        db.query(models.NhanDangNguoi)
+        .options(
+            selectinload(models.NhanDangNguoi.anh)
+            .selectinload(models.Anh.camera)
+        )
+        .filter(models.NhanDangNguoi.IdNhanDangNguoi == detect_person_id)
+        .first()
+    )
     if not person:
         raise HTTPException(status_code=404, detail="Không tìm thấy người")
     return person
@@ -400,14 +409,26 @@ def get_person_by_feature_ai(
 
 
     # 4) Lấy dữ liệu DB theo đúng thứ tự top_ids
+    from sqlalchemy.orm import selectinload
+
     persons = (
         db.query(models.NhanDangNguoi)
           .options(
-              joinedload(models.NhanDangNguoi.anh),
+              selectinload(models.NhanDangNguoi.anh)
+              .selectinload(models.Anh.camera)
           )
           .filter(models.NhanDangNguoi.IdNhanDangNguoi.in_(top_ids))
           .all()
     )
+    logger.info(f"[DB FETCH] persons loaded = {len(persons)}")
+    if persons:
+       p0 = persons[0]
+       logger.info(
+           f"[DB SAMPLE] Id={p0.IdNhanDangNguoi} "
+      	   f"Anh={getattr(p0.anh, 'IdAnh', None)} "
+       	   f"AnhThoiGian={getattr(p0.anh, 'ThoiGian', None)} "
+       	   f"AnhCamIp={getattr(getattr(p0.anh, 'camera', None), 'IpCamera', None)}"
+        )
 
     by_id = {p.IdNhanDangNguoi: p for p in persons}
     ordered_persons = [by_id.get(int(i)) for i in top_ids if int(i) in by_id]
